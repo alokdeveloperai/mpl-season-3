@@ -143,13 +143,17 @@ button { font: inherit; }
 }
 
 .eyebrow {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   margin: 0 0 clamp(1.4rem, 3vw, 2.4rem);
-  color: rgba(247, 237, 214, .82);
-  font-size: 9px;
+  padding: 8px 14px 8px 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
 }
 
 .eyebrow-mark {
@@ -255,9 +259,10 @@ button { font: inherit; }
   display: flex;
   justify-content: space-between;
   padding-top: 9px;
-  border-top: 1px solid rgba(247, 237, 214, .55);
-  color: rgba(247, 237, 214, .8);
-  font-size: 8px;
+  border-top: 1px solid rgba(247, 237, 214, .7);
+  color: var(--paper);
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .teams-section {
@@ -897,7 +902,7 @@ button { font: inherit; }
     padding: 3.2rem 1.15rem 4.8rem;
   }
   .hero::before { width: 7px; }
-  .eyebrow { margin-bottom: 1.2rem; font-size: 7px; }
+  .eyebrow { margin-bottom: 1.2rem; font-size: 10px; }
   .hero-title { font-size: clamp(5rem, 18.5vw, 7.5rem); }
   .hero-serif { margin-top: .17em; font-size: .64em; }
   .hero-league { margin: .12em 0 0 .38em; font-size: .68em; }
@@ -908,7 +913,7 @@ button { font: inherit; }
   .hero-edition { right: 0; bottom: 2%; padding: 6px 9px; }
   .edition-date { font-size: 8px; }
   .edition-year { font-size: 7px; }
-  .hero-bottomline { right: 1rem; left: 1rem; bottom: 1rem; font-size: 7px; }
+  .hero-bottomline { right: 1rem; left: 1rem; bottom: 1rem; font-size: 9px; }
 
   .teams-section,
   .rosters-section,

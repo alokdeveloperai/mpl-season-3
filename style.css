@@ -845,15 +845,17 @@ button { font: inherit; }
   background: var(--paper);
   color: var(--ink);
 }
-.rule-chess { --rule-color: var(--red); }
+.rule-carrom { --rule-color: var(--yellow); --rule-text: #8a5d00; }
 .rule-tt { --rule-color: var(--blue); }
+.rule-chess { --rule-color: var(--red); }
+.rule-cricket { --rule-color: var(--green); }
 .rule-head {
   display: flex;
   align-items: center;
   gap: 1rem;
   padding: 1.4rem 1.5rem 1rem;
 }
-.rule-head .sport-icon { width: 52px; flex: 0 0 52px; color: var(--rule-color); }
+.rule-head .sport-icon { width: 52px; flex: 0 0 52px; color: var(--rule-text, var(--rule-color)); }
 .rule-kicker { margin: 0 0 .3rem; color: var(--ink-soft); font: 700 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 .rule-head h3 { margin: 0; font: 800 clamp(2.2rem, 3.4vw, 3rem)/.85 var(--display); text-transform: uppercase; }
 .rule-facts {
@@ -867,7 +869,7 @@ button { font: inherit; }
 }
 .rule-facts li { display: grid; gap: 4px; padding: .9rem 1.5rem; }
 .rule-facts li + li { border-left: 1px solid var(--rule); }
-.rule-facts b { color: var(--rule-color); font: 800 clamp(2rem, 3vw, 2.6rem)/.85 var(--display); }
+.rule-facts b { color: var(--rule-text, var(--rule-color)); font: 800 clamp(2rem, 3vw, 2.6rem)/.85 var(--display); }
 .rule-facts span { font-size: 13px; font-weight: 600; line-height: 1.25; }
 .rule-coords,
 .sport-coords { margin: 0; font-size: 14px; font-weight: 700; }
@@ -899,13 +901,13 @@ button { font: inherit; }
   transition: transform 160ms ease, background 160ms ease;
 }
 .rule-card details[open] summary::after { background: var(--ink); color: var(--paper); content: "−"; }
-.rule-card summary:hover { color: var(--rule-color); }
+.rule-card summary:hover { color: var(--rule-text, var(--rule-color)); }
 .rule-card summary:focus-visible { outline: 3px solid var(--rule-color); outline-offset: -3px; }
 .rule-card details > :not(summary) { margin: 0 1.5rem 1rem; }
 .rule-card details > :last-child { margin-bottom: 1.4rem; }
 .rule-card details ul,
 .rule-card details ol { display: grid; gap: .6rem; padding-left: 1.2rem; font-size: 15px; line-height: 1.5; }
-.rule-card details li::marker { color: var(--rule-color); font-weight: 800; }
+.rule-card details li::marker { color: var(--rule-text, var(--rule-color)); font-weight: 800; }
 .rule-card details p { font-size: 15px; line-height: 1.5; }
 .rule-table { width: calc(100% - 3rem); border-collapse: collapse; font-size: 14px; }
 .rule-table th { padding: .5rem .6rem; background: var(--ink); color: var(--paper); font: 700 11px var(--mono); letter-spacing: .06em; text-align: left; text-transform: uppercase; }

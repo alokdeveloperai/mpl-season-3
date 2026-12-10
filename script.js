@@ -231,7 +231,62 @@ if (tick()) {
   const filterButtons = Array.from(document.querySelectorAll('.board-filters button'));
   const state = { sport: 'carrom', sortKey: 'points', expanded: false };
 
+  const playerTable = document.querySelector('.player-board');
+  const poolBoard = document.querySelector('#pool-board');
+  const escapeHTML = text => String(text).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
+  const namesHTML = names => names.map(name => `<span>${escapeHTML(name)}</span>`).join('<i aria-hidden="true">&amp;</i><span class="visually-hidden"> and </span>');
+
+  // Pools: each pool ranks on wins, then points (net coin points for carrom)
+  function renderPools(sport, pools) {
+    const entries = entriesFor(sport);
+    const findEntry = label => {
+      const names = String(label).split('&').map(name => name.trim().toLowerCase());
+      return entries.find(entry => entry.names.some(name => names.includes(name.toLowerCase())));
+    };
+    const pointsLabel = { carrom: ['NCP', 'Net coin points'], tt: ['+/−', 'Point difference'] }[sport] || ['Pts', 'Points'];
+    const signed = value => (value > 0 ? `+${value}` : value < 0 ? `−${Math.abs(value)}` : '0');
+
+    poolBoard.innerHTML = Object.entries(pools).map(([poolName, members], p) => {
+      const rows = members.map(member => ({ member, entry: findEntry(member.pair) })).filter(row => row.entry);
+      rows.sort((a, b) =>
+        num(b.entry.stats.won) - num(a.entry.stats.won) ||
+        num(b.entry.stats.points) - num(a.entry.stats.points));
+      const ranks = rank(rows, row => `${num(row.entry.stats.won)}|${num(row.entry.stats.points)}`);
+      const [label, letter] = poolName.match(/^(.*?)\s*(\S+)$/).slice(1);
+      return `<section class="pool-card" style="--i: ${p}" aria-labelledby="pool-${sport}-${p}">
+        <header class="pool-head">
+          <h3 id="pool-${sport}-${p}">${escapeHTML(label)} <b>${escapeHTML(letter)}</b></h3>
+          <span>${rows.length} ${rows.length === 1 ? 'pair' : 'pairs'}</span>
+        </header>
+        <table class="player-board pool-table">
+          <caption class="visually-hidden">${SPORT_NAMES[sport]} ${escapeHTML(poolName)} standings</caption>
+          <thead><tr><th scope="col" class="pb-rank">#</th><th scope="col" class="pb-name">Pair</th><th scope="col" class="pb-stat" title="Played">P</th><th scope="col" class="pb-stat" title="Won">W</th><th scope="col" class="pb-stat" title="${pointsLabel[1]}">${pointsLabel[0]}</th></tr></thead>
+          <tbody>${rows.map(({ member, entry }, i) => {
+            const active = num(entry.stats.played) > 0 || num(entry.stats.won) > 0 || num(entry.stats.points) !== 0;
+            const level = member.level ? `<span class="pool-level${/strong/i.test(member.level) ? ' is-strong' : ''}">${escapeHTML(member.level)}</span>` : '';
+            return `<tr class="pb-row${active && ranks[i] === 1 ? ' is-leader' : ''}" style="--house: var(--hc-${entry.house}); --i: ${i}">
+              <td class="pb-rank">${active ? ranks[i] : '—'}</td>
+              <th scope="row" class="pb-name"><span class="pb-names">${namesHTML(entry.names)}</span><span class="pb-house"><b aria-hidden="true"></b>${HOUSE_NAMES[entry.house]}${level}</span></th>
+              <td class="pb-stat">${num(entry.stats.played)}</td>
+              <td class="pb-stat">${num(entry.stats.won)}</td>
+              <td class="pb-stat is-sorted">${signed(num(entry.stats.points))}</td>
+            </tr>`;
+          }).join('')}</tbody>
+        </table>
+      </section>`;
+    }).join('');
+  }
+
   function renderPlayers() {
+    const pools = ((results.pools || {})[state.sport]);
+    const usePools = Boolean(pools && Object.keys(pools).length);
+    playerTable.hidden = usePools;
+    poolBoard.hidden = !usePools;
+    if (usePools) {
+      moreButton.hidden = true;
+      renderPools(state.sport, pools);
+      return;
+    }
     const columns = state.sport === 'cricket' ? COLUMNS.cricket : COLUMNS.match;
     const key = state.sortKey;
     const tieBreak = columns.map(col => col.key).filter(k => k !== key && k !== 'played');
@@ -250,7 +305,7 @@ if (tick()) {
       const active = columns.some(col => num(entry.stats[col.key]) > 0);
       const position = active ? ranks[i] : '—';
       const leader = active && ranks[i] === 1 ? ' is-leader' : '';
-      const names = entry.names.map(name => `<span>${name}</span>`).join('<i aria-hidden="true">&amp;</i><span class="visually-hidden"> and </span>');
+      const names = namesHTML(entry.names);
       return `<tr class="pb-row${leader}" style="--house: var(--hc-${entry.house}); --i: ${i}">
         <td class="pb-rank">${position}</td>
         <th scope="row" class="pb-name"><span class="pb-names">${names}</span><span class="pb-house"><b aria-hidden="true"></b>${HOUSE_NAMES[entry.house]}</span></th>

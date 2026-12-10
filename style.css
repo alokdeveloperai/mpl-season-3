@@ -1681,6 +1681,35 @@ td.pb-stat.is-sorted { color: var(--ink); font-size: 18px; }
 .board-more:hover { background: var(--ink); color: var(--paper); }
 .board-note { margin-top: 1.4rem; color: var(--ink-soft); font-size: 14px; }
 
+/* pools */
+.pool-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.pool-card { border: 2px solid var(--ink); background: #fffaf0; }
+.pool-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .7rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+.pool-head h3 { margin: 0; font: 700 1.5rem/1 var(--display); letter-spacing: .02em; text-transform: uppercase; }
+.pool-head h3 b { display: inline-grid; min-width: 1.5em; margin-left: .2rem; padding: .1rem .2rem; place-items: center; background: var(--yellow); color: var(--ink); font-weight: 800; }
+.pool-head span { color: rgba(247, 237, 214, .75); font: 700 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.pool-table thead th { height: 38px; border-bottom-width: 1.5px; }
+.pool-table .pb-stat { width: 52px; }
+.pool-table .pb-row:last-child { border-bottom: 0; }
+.pool-level { margin-left: .5rem; padding: 2px 6px; border: 1px solid var(--rule); color: var(--ink-soft); font: 700 10px var(--mono); letter-spacing: .06em; }
+.pool-level.is-strong { border-color: var(--ink); color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .pool-card { animation: row-in 360ms ease both; animation-delay: calc(var(--i) * 60ms); }
+}
+@media (max-width: 1000px) { .pool-board { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .pool-table .pb-stat { width: 34px; }
+  .pool-level { margin-left: .35rem; padding: 1px 4px; }
+}
+
 /* reveal */
 .board-section.is-animated:not(.is-visible) .hb-row { opacity: 0; transform: translateY(12px); }
 .board-section.is-animated:not(.is-visible) .hb-bar i { width: 0; }
@@ -1724,3 +1753,7 @@ td.pb-stat.is-sorted { color: var(--ink); font-size: 18px; }
   td.pb-stat { font-size: 14px; }
   td.pb-stat.is-sorted { font-size: 15px; }
 }
+.board-more[hidden],
+.pool-board[hidden],
+.player-board[hidden],
+.board-panel[hidden] { display: none; }

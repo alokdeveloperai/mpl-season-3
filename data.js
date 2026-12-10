@@ -14,6 +14,12 @@
 
               carrom, tt, chess   { played: 0, won: 0, points: 0 }
               cricket             { runs: 0, wickets: 0 }
+            In pools, entries rank on wins, then points:
+              carrom   points = net coin points
+              tt       points = point difference (+/-)
+
+  pools     Group-stage pools. A game listed here shows its pools on the leaderboard
+            instead of one long list. Name each pair the way it appears on the site.
 
   Example:
     carrom: {
@@ -31,6 +37,45 @@ window.MPL_RESULTS = {
     thor:    { carrom: 0, tt: 0, chess: 0, cricket: 0 },
     ironman: { carrom: 0, tt: 0, chess: 0, cricket: 0 },
     loki:    { carrom: 0, tt: 0, chess: 0, cricket: 0 },
+  },
+
+  pools: {
+    carrom: {
+      'Pool A': [
+        { pair: 'Vanshika Jain & Raj Yadav', level: 'Strong' },
+        { pair: 'Suraj Kharsodiya & Ishita Jain', level: 'Strong' },
+        { pair: 'Chetan Mandloi & Ansh Agrawal', level: 'Intermediate' },
+      ],
+      'Pool B': [
+        { pair: 'Ajit Sharan & Himanshu Chandrol', level: 'Strong' },
+        { pair: 'Harshita Vaishnav & Ojaswa Dubey', level: 'Strong' },
+        { pair: 'Vinay Panwar & Amit Rai', level: 'Intermediate' },
+      ],
+      'Pool C': [
+        { pair: 'Kirtiraj Chouhan & Shivani Soni', level: 'Strong' },
+        { pair: 'Vikas Patidar & Shubham Bansod', level: 'Strong' },
+        { pair: 'Aman Tomar & Priti Vishwakarma', level: 'Intermediate' },
+      ],
+      'Pool D': [
+        { pair: 'Kratika Gupta & Prayag Bhawsar', level: 'Strong' },
+        { pair: 'Rohit Patidar & Pankaj Patel', level: 'Strong' },
+        { pair: 'Anjali Rathore & Adesh Kumar Vishwakarma', level: 'Intermediate' },
+      ],
+    },
+    tt: {
+      'Pool A': [
+        { pair: 'Vikash Kushwaha & Suyash Tripathi' },
+        { pair: 'Gurusharan Singh Rajput & Suraj Choudhary' },
+        { pair: 'Nikhil Pathade & Divya Singhal' },
+        { pair: 'Mohit Patidar & Gopal Kharsodiya' },
+      ],
+      'Pool B': [
+        { pair: 'Trashika Mukati & Vishal Parmar' },
+        { pair: 'Sagar Sain & Rohan Sohani' },
+        { pair: 'Mayank Tamrkar & Karishma Saklecha' },
+        { pair: 'Aman Patel & Harshwardhan Songirkar' },
+      ],
+    },
   },
 
   players: {

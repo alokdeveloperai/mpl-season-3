@@ -107,12 +107,87 @@ window.addEventListener('resize', () => {
 const selectedDay = document.querySelector('#selected-day');
 const dateFormat = new Intl.DateTimeFormat('en', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
+// ── Fixtures for the selected day
+const FIXTURES = window.MPL_FIXTURES || [];
+const FIXTURE_SPORTS = { carrom: 'Carrom', tt: 'Table tennis', chess: 'Chess', cricket: 'Cricket' };
+const fixturesBody = document.querySelector('#fixtures-body');
+const fixturesTitle = document.querySelector('#fixtures-title');
+const selectedSummary = document.querySelector('#selected-summary');
+const fixtureFilters = Array.from(document.querySelectorAll('.fixtures-filter button'));
+const fixtureIcons = Object.fromEntries(Object.keys(FIXTURE_SPORTS).map(sport => {
+  const icon = document.querySelector(`.sport-tab .icon-${sport}`);
+  return [sport, icon ? icon.outerHTML : ''];
+}));
+const fixtureState = { day: 14, sport: 'all' };
+const escapeText = text => String(text).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
+const dayFormat = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+
+function fixtureCard(match) {
+  const side = key => `<span class="fx-side${match.winner === key ? ' is-winner' : ''}${match.winner && match.winner !== key ? ' is-loser' : ''}">${escapeText(match[key])}</span>`;
+  const big = /final/i.test(match.stage || '') ? ' is-knockout' : '';
+  const body = match.text
+    ? `<p class="fx-sides"><span class="fx-side">${escapeText(match.text)}</span></p>`
+    : `<p class="fx-sides">${side('a')}<span class="fx-vs" aria-label="versus">vs</span>${side('b')}</p>`;
+  return `<li class="fx-card fx-${match.sport}${big}${match.tbd ? ' is-tbd' : ''}">
+    <div class="fx-meta">
+      <span class="fx-sport">${fixtureIcons[match.sport] || ''}${FIXTURE_SPORTS[match.sport] || ''}</span>
+      <span class="fx-stage">${escapeText(match.stage || '')}</span>
+      <span class="fx-id">${escapeText(match.id)}</span>
+    </div>
+    ${body}
+    ${match.score ? `<p class="fx-score">${escapeText(match.score)}</p>` : ''}
+  </li>`;
+}
+
+function renderFixtures() {
+  const { day, sport } = fixtureState;
+  const dayMatches = FIXTURES.filter(match => match.day === day);
+  const shown = dayMatches.filter(match => sport === 'all' || match.sport === sport);
+  fixturesTitle.textContent = dayFormat.format(new Date(2026, 11, day));
+
+  const counts = Object.keys(FIXTURE_SPORTS)
+    .map(key => [key, dayMatches.filter(match => match.sport === key).length])
+    .filter(([, count]) => count);
+  selectedSummary.textContent = dayMatches.length
+    ? `${dayMatches.length} matches · ${counts.map(([key, count]) => `${count} ${FIXTURE_SPORTS[key].toLowerCase()}`).join(', ')}`
+    : 'No carrom, table tennis or chess today. Cricket timings to follow.';
+
+  if (!shown.length) {
+    fixturesBody.innerHTML = `<p class="fx-empty">${dayMatches.length ? 'No matches in this game today.' : 'No carrom, table tennis or chess matches on this day. Cricket fixtures will be shared separately.'}</p>`;
+    return;
+  }
+  const sessions = ['Lunch', 'Tea'].map(name => [name, shown.filter(match => match.session === name)]).filter(([, list]) => list.length);
+  fixturesBody.innerHTML = sessions.map(([name, list]) => `
+    <section class="fx-session" aria-label="${name} session">
+      <h4 class="fx-session-name"><span>${name}</span><i>${list.length} ${list.length === 1 ? 'match' : 'matches'}</i></h4>
+      <ul class="fx-list">${list.map(fixtureCard).join('')}</ul>
+    </section>`).join('');
+}
+
+fixtureFilters.forEach(button => {
+  button.addEventListener('click', () => {
+    fixtureState.sport = button.dataset.sport;
+    fixtureFilters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    renderFixtures();
+  });
+});
+
+// Small per-day match count under each date
+dateButtons.forEach(button => {
+  const count = FIXTURES.filter(match => match.day === Number(button.dataset.day)).length;
+  const label = button.querySelector('.dday');
+  if (label) label.textContent = count ? `${count} matches` : 'TBA';
+});
+
 function selectDay(button) {
   const day = Number(button.dataset.day);
   dateButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
   selectedDate.textContent = dateFormat.format(new Date(2026, 11, day));
   selectedDay.textContent = `Day ${day - 13} of 6`;
+  fixtureState.day = day;
+  renderFixtures();
 }
+renderFixtures();
 dateButtons.forEach(button => button.addEventListener('click', () => selectDay(button)));
 
 // Tournament week runs 14–19 Dec 2026 in Indore (IST, UTC+5:30)
@@ -244,23 +319,25 @@ if (tick()) {
       return entries.find(entry => entry.names.some(name => names.includes(name.toLowerCase())));
     };
     const pointsLabel = { carrom: ['NCP', 'Net coin points'], tt: ['+/−', 'Point difference'] }[sport] || ['Pts', 'Points'];
-    const signed = value => (value > 0 ? `+${value}` : value < 0 ? `−${Math.abs(value)}` : '0');
+    const pointsFirst = sport === 'chess';
+    const isPairs = document.querySelector(`#panel-${sport}`).classList.contains('is-doubles');
+    const unit = count => (isPairs ? (count === 1 ? 'pair' : 'pairs') : (count === 1 ? 'player' : 'players'));
+    const signed = value => (pointsFirst ? String(value) : (value > 0 ? `+${value}` : value < 0 ? `−${Math.abs(value)}` : '0'));
 
     poolBoard.innerHTML = Object.entries(pools).map(([poolName, members], p) => {
       const rows = members.map(member => ({ member, entry: findEntry(member.pair) })).filter(row => row.entry);
-      rows.sort((a, b) =>
-        num(b.entry.stats.won) - num(a.entry.stats.won) ||
-        num(b.entry.stats.points) - num(a.entry.stats.points));
+      const order = pointsFirst ? ['points', 'won'] : ['won', 'points'];
+      rows.sort((a, b) => order.reduce((diff, k) => diff || num(b.entry.stats[k]) - num(a.entry.stats[k]), 0));
       const ranks = rank(rows, row => `${num(row.entry.stats.won)}|${num(row.entry.stats.points)}`);
       const [label, letter] = poolName.match(/^(.*?)\s*(\S+)$/).slice(1);
       return `<section class="pool-card" style="--i: ${p}" aria-labelledby="pool-${sport}-${p}">
         <header class="pool-head">
           <h3 id="pool-${sport}-${p}">${escapeHTML(label)} <b>${escapeHTML(letter)}</b></h3>
-          <span>${rows.length} ${rows.length === 1 ? 'pair' : 'pairs'}</span>
+          <span>${rows.length} ${unit(rows.length)}</span>
         </header>
         <table class="player-board pool-table">
           <caption class="visually-hidden">${SPORT_NAMES[sport]} ${escapeHTML(poolName)} standings</caption>
-          <thead><tr><th scope="col" class="pb-rank">#</th><th scope="col" class="pb-name">Pair</th><th scope="col" class="pb-stat" title="Played">P</th><th scope="col" class="pb-stat" title="Won">W</th><th scope="col" class="pb-stat" title="${pointsLabel[1]}">${pointsLabel[0]}</th></tr></thead>
+          <thead><tr><th scope="col" class="pb-rank">#</th><th scope="col" class="pb-name">${isPairs ? 'Pair' : 'Player'}</th><th scope="col" class="pb-stat" title="Played">P</th><th scope="col" class="pb-stat" title="Won">W</th><th scope="col" class="pb-stat" title="${pointsLabel[1]}">${pointsLabel[0]}</th></tr></thead>
           <tbody>${rows.map(({ member, entry }, i) => {
             const active = num(entry.stats.played) > 0 || num(entry.stats.won) > 0 || num(entry.stats.points) !== 0;
             const level = member.level ? `<span class="pool-level${/strong/i.test(member.level) ? ' is-strong' : ''}">${escapeHTML(member.level)}</span>` : '';

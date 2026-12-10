@@ -14,12 +14,13 @@
 
               carrom, tt, chess   { played: 0, won: 0, points: 0 }
               cricket             { runs: 0, wickets: 0 }
-            In pools, entries rank on wins, then points:
-              carrom   points = net coin points
-              tt       points = point difference (+/-)
+            How pools rank:
+              carrom   wins, then points (points = net coin points)
+              tt       wins, then points (points = point difference, +/-)
+              chess    points, then wins
 
   pools     Group-stage pools. A game listed here shows its pools on the leaderboard
-            instead of one long list. Name each pair the way it appears on the site.
+            instead of one long list. Name each entry the way it appears on the site.
 
   Example:
     carrom: {
@@ -42,7 +43,7 @@ window.MPL_RESULTS = {
   pools: {
     carrom: {
       'Pool A': [
-        { pair: 'Vanshika Jain & Raj Yadav', level: 'Strong' },
+        { pair: 'Rohit Patidar / Ansuha Yadav & Pankaj Patel', level: 'Strong' },
         { pair: 'Suraj Kharsodiya & Ishita Jain', level: 'Strong' },
         { pair: 'Chetan Mandloi & Ansh Agrawal', level: 'Intermediate' },
       ],
@@ -58,7 +59,7 @@ window.MPL_RESULTS = {
       ],
       'Pool D': [
         { pair: 'Kratika Gupta & Prayag Bhawsar', level: 'Strong' },
-        { pair: 'Rohit Patidar & Pankaj Patel', level: 'Strong' },
+        { pair: 'Vanshika Jain & Raj Yadav', level: 'Strong' },
         { pair: 'Anjali Rathore & Adesh Kumar Vishwakarma', level: 'Intermediate' },
       ],
     },
@@ -75,6 +76,12 @@ window.MPL_RESULTS = {
         { pair: 'Mayank Tamrkar & Karishma Saklecha' },
         { pair: 'Aman Patel & Harshwardhan Songirkar' },
       ],
+    },
+    chess: {
+      'Pool A': [{ pair: 'Vikash Kushwaha' }, { pair: 'Aman Tomar' }, { pair: 'Adesh Kumar Vishwakarma' }, { pair: 'Mohit Patidar' }],
+      'Pool B': [{ pair: 'Alok Chaturvedi' }, { pair: 'Suraj Choudhary' }, { pair: 'Nikhil Pathade' }, { pair: 'Aman Patel' }],
+      'Pool C': [{ pair: 'Ojaswa Dubey' }, { pair: 'Sagar Sain' }, { pair: 'Mayank Tamrkar' }, { pair: 'Ashish Sharma' }],
+      'Pool D': [{ pair: 'Raj Yadav' }, { pair: 'Vivek Patidar' }, { pair: 'Lavish Dani' }, { pair: 'Harshwardhan Songirkar' }],
     },
   },
 

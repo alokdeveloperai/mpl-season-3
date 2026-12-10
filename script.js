@@ -70,13 +70,6 @@ document.querySelectorAll('.player-name').forEach(name => {
   avatar.setAttribute('aria-hidden', 'true');
   avatar.textContent = initials;
   name.before(avatar);
-  if (name.textContent.trim().startsWith('&')) {
-    const amp = document.createElement('span');
-    amp.className = 'player-amp';
-    amp.textContent = '&';
-    name.textContent = name.textContent.replace(/^\s*&\s*/, '');
-    name.prepend(amp);
-  }
 });
 
 function setNavigationOpen(isOpen) {

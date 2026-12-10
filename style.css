@@ -432,7 +432,8 @@ button { font: inherit; }
   margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
 }
 
-.roster-intro .section-index { color: #c1bba8; }
+.roster-intro .section-index,
+.rules-heading .section-index { color: #c1bba8; }
 .roster-intro .section-title { font-size: clamp(3.2rem, 7vw, 7rem); }
 .roster-intro .section-title em { color: var(--yellow); }
 .roster-intro .section-sub { color: #c1bba8; }
@@ -543,6 +544,7 @@ button { font: inherit; }
 .sport-header {
   display: flex;
   align-items: baseline;
+  flex-wrap: wrap;
   justify-content: space-between;
   margin-bottom: 1rem;
 }
@@ -812,6 +814,128 @@ button { font: inherit; }
 .date-update strong { font: 700 clamp(1.4rem, 2.2vw, 1.8rem)/1 var(--display); letter-spacing: .01em; text-transform: uppercase; }
 .date-update span:last-child { color: #d9d2bf; font-size: 14px; }
 
+/* ── Rules ── */
+.rules-section {
+  padding: clamp(5rem, 9vw, 8rem) clamp(1.2rem, 8vw, 8rem);
+  background: var(--ink);
+  color: var(--paper);
+}
+.rules-heading {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 1rem 3rem;
+  max-width: 1250px;
+  margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+}
+.rules-heading .section-index,
+.rules-heading .section-title { grid-column: 1; }
+.rules-heading .section-title em { color: var(--yellow); }
+.rules-heading .section-sub { grid-column: 2; grid-row: 2; color: #d9d2bf; }
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  max-width: 1250px;
+  margin: 0 auto;
+}
+.rule-card {
+  border-top: 6px solid var(--rule-color);
+  background: var(--paper);
+  color: var(--ink);
+}
+.rule-chess { --rule-color: var(--red); }
+.rule-tt { --rule-color: var(--blue); }
+.rule-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.4rem 1.5rem 1rem;
+}
+.rule-head .sport-icon { width: 52px; flex: 0 0 52px; color: var(--rule-color); }
+.rule-kicker { margin: 0 0 .3rem; color: var(--ink-soft); font: 700 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.rule-head h3 { margin: 0; font: 800 clamp(2.2rem, 3.4vw, 3rem)/.85 var(--display); text-transform: uppercase; }
+.rule-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  list-style: none;
+}
+.rule-facts li { display: grid; gap: 4px; padding: .9rem 1.5rem; }
+.rule-facts li + li { border-left: 1px solid var(--rule); }
+.rule-facts b { color: var(--rule-color); font: 800 clamp(2rem, 3vw, 2.6rem)/.85 var(--display); }
+.rule-facts span { font-size: 13px; font-weight: 600; line-height: 1.25; }
+.rule-coords,
+.sport-coords { margin: 0; font-size: 14px; font-weight: 700; }
+.rule-coords { padding: .9rem 1.5rem; border-bottom: 1px solid var(--rule); }
+.rule-coords span,
+.sport-coords span { margin-right: 6px; color: var(--ink-soft); font: 700 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.rule-card details { border-bottom: 1px solid var(--rule); }
+.rule-card details:last-child { border-bottom: 0; }
+.rule-card summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  cursor: pointer;
+  font: 700 clamp(1.25rem, 1.8vw, 1.5rem)/1 var(--display);
+  letter-spacing: .01em;
+  list-style: none;
+  text-transform: uppercase;
+}
+.rule-card summary::-webkit-details-marker { display: none; }
+.rule-card summary::after {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border: 2px solid var(--ink);
+  content: "+";
+  font: 700 18px/1 var(--mono);
+  transition: transform 160ms ease, background 160ms ease;
+}
+.rule-card details[open] summary::after { background: var(--ink); color: var(--paper); content: "−"; }
+.rule-card summary:hover { color: var(--rule-color); }
+.rule-card summary:focus-visible { outline: 3px solid var(--rule-color); outline-offset: -3px; }
+.rule-card details > :not(summary) { margin: 0 1.5rem 1rem; }
+.rule-card details > :last-child { margin-bottom: 1.4rem; }
+.rule-card details ul,
+.rule-card details ol { display: grid; gap: .6rem; padding-left: 1.2rem; font-size: 15px; line-height: 1.5; }
+.rule-card details li::marker { color: var(--rule-color); font-weight: 800; }
+.rule-card details p { font-size: 15px; line-height: 1.5; }
+.rule-table { width: calc(100% - 3rem); border-collapse: collapse; font-size: 14px; }
+.rule-table th { padding: .5rem .6rem; background: var(--ink); color: var(--paper); font: 700 11px var(--mono); letter-spacing: .06em; text-align: left; text-transform: uppercase; }
+.rule-table td { padding: .6rem; border-bottom: 1px solid var(--rule); font-weight: 600; vertical-align: top; }
+.rule-table-wide td:first-child { width: 38%; font-weight: 800; }
+.rule-table .plus { color: var(--green); font-weight: 800; }
+.rule-table .minus { color: var(--red); font-weight: 800; }
+.rule-points { display: flex; gap: 8px; }
+.rule-points span { flex: 1; padding: .6rem; background: var(--ink); color: var(--paper); font-size: 13px; font-weight: 700; text-align: center; }
+.rule-points b { display: block; color: var(--yellow); font: 800 2rem/.9 var(--display); }
+.rules-note {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: .8rem 2rem;
+  max-width: 1250px;
+  margin: clamp(1.5rem, 3vw, 2.5rem) auto 0;
+  padding: 1.3rem 1.5rem;
+  border: 2px solid var(--yellow);
+}
+.rules-note p { margin: 0; font-size: 15px; }
+.rules-note strong { color: var(--yellow); }
+.rules-note ul { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem 1.5rem; margin: 0; padding: 0; list-style: none; font-size: 15px; font-weight: 700; }
+.rules-note li span { margin-right: 6px; color: var(--yellow); font: 700 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.rules-note .rules-more { grid-column: 1 / -1; color: #b3ae9f; font-size: 13px; }
+
+/* roster coordinators on dark */
+.sport-header .sport-coords { flex-basis: 100%; order: 3; max-width: none; margin-top: .5rem; padding: 0; color: var(--paper); font: 700 15px var(--sans); text-align: left; text-transform: none; }
+.sport-coords span { color: var(--yellow); }
+
 .scoring-section {
   position: relative;
   overflow: hidden;
@@ -980,6 +1104,11 @@ button { font: inherit; }
 }
 
 @media (max-width: 1000px) {
+  .rules-grid { grid-template-columns: 1fr; }
+  .rules-heading { grid-template-columns: 1fr; }
+  .rules-heading .section-sub { grid-column: 1; grid-row: auto; }
+  .rules-note { grid-template-columns: 1fr; }
+  .rules-note ul { justify-content: flex-start; }
   .footer-main { grid-template-columns: 1fr 1fr; }
   .hero { grid-template-columns: minmax(0, 1fr) minmax(260px, .75fr); padding-right: 5vw; padding-left: 5vw; }
   .hero-title { font-size: clamp(5.5rem, 12vw, 8rem); }
@@ -1008,6 +1137,15 @@ button { font: inherit; }
 }
 
 @media (max-width: 640px) {
+  .rules-section { padding: 4rem 1.15rem; }
+  .rules-heading .section-sub br { display: none; }
+  .rule-head { padding: 1.2rem 1rem .9rem; }
+  .rule-facts li { padding: .8rem 1rem; }
+  .rule-facts span { font-size: 12px; }
+  .rule-coords, .rule-card summary { padding-right: 1rem; padding-left: 1rem; }
+  .rule-card details > :not(summary) { margin-right: 1rem; margin-left: 1rem; }
+  .rule-table { width: calc(100% - 2rem); font-size: 13px; }
+  .rules-note ul { display: grid; gap: .5rem; }
   .masthead { min-height: 64px; padding: 0 1rem; }
   .wordmark-mark { width: 36px; height: 36px; font-size: 15px; }
   .wordmark-name { font-size: 10px; }

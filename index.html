@@ -39,6 +39,10 @@
         <span class="hero-line hero-serif">PREMIER</span>
         <span class="hero-league">LEAGUE</span>
       </h1>
+      <p class="hero-dates" aria-label="14 to 19 December 2026, Monday to Saturday, Indore">
+        <span class="hero-dates-range" aria-hidden="true">14<i></i>19 Dec</span>
+        <span class="hero-dates-meta" aria-hidden="true"><b>2026</b>Mon — Sat · Indore</span>
+      </p>
       <div class="hero-bottom">
         <p class="hero-tagline">Four teams. Four games.<br /><strong>One office, in play.</strong></p>
         <a href="#teams" class="hero-cta">Find your side <span aria-hidden="true">↘</span></a>
@@ -417,31 +421,37 @@
         <p class="section-index">03 <span>/</span> Save the week</p>
         <h2 class="section-title">Six days.<br /><em>All in.</em></h2>
         <p class="section-sub">Fixtures and timings will be shared<br />closer to the tournament.</p>
-        <div class="countdown" aria-label="Countdown to the first tournament date">
-          <span class="countdown-value" id="countdown-value">—</span>
-          <span class="countdown-label" id="countdown-label">days until play</span>
+        <div class="countdown">
+          <p class="countdown-label" id="countdown-label">Until play begins</p>
+          <div class="countdown-tiles" id="countdown-tiles" role="timer" aria-label="Countdown to 14 December 2026">
+            <span><b id="cd-days">00</b><i>Days</i></span>
+            <span><b id="cd-hours">00</b><i>Hours</i></span>
+            <span><b id="cd-mins">00</b><i>Mins</i></span>
+            <span><b id="cd-secs">00</b><i>Secs</i></span>
+          </div>
+          <p class="countdown-status" id="countdown-status" hidden></p>
         </div>
       </div>
       <div class="schedule-detail">
         <div class="date-board" aria-label="Tournament dates: 14 to 19 December 2026">
           <span class="date-board-kicker">Season 03 · Tournament week</span>
-          <span class="date-board-range">14<span>—</span>19</span>
+          <span class="date-board-range">14<span class="range-dash" aria-hidden="true"></span><span class="visually-hidden"> to </span>19</span>
           <span class="date-board-month">December <b>2026</b></span>
           <span class="date-board-foot">Monday <i>through</i> Saturday</span>
         </div>
         <div class="date-selector">
-          <p class="date-selector-label">Choose a date</p>
+          <p class="date-selector-label">Pick a day <span>Tap a day to see what’s on</span></p>
           <div class="date-options" role="group" aria-label="Select a tournament date">
-            <button type="button" data-day="14" aria-label="14 December 2026" aria-pressed="true">14</button>
-            <button type="button" data-day="15" aria-label="15 December 2026" aria-pressed="false">15</button>
-            <button type="button" data-day="16" aria-label="16 December 2026" aria-pressed="false">16</button>
-            <button type="button" data-day="17" aria-label="17 December 2026" aria-pressed="false">17</button>
-            <button type="button" data-day="18" aria-label="18 December 2026" aria-pressed="false">18</button>
-            <button type="button" data-day="19" aria-label="19 December 2026" aria-pressed="false">19</button>
+            <button type="button" data-day="14" aria-label="Monday, 14 December 2026, day 1" aria-pressed="true"><span class="dow">Mon</span><span class="dnum">14</span><span class="dday">Day 1</span></button>
+            <button type="button" data-day="15" aria-label="Tuesday, 15 December 2026, day 2" aria-pressed="false"><span class="dow">Tue</span><span class="dnum">15</span><span class="dday">Day 2</span></button>
+            <button type="button" data-day="16" aria-label="Wednesday, 16 December 2026, day 3" aria-pressed="false"><span class="dow">Wed</span><span class="dnum">16</span><span class="dday">Day 3</span></button>
+            <button type="button" data-day="17" aria-label="Thursday, 17 December 2026, day 4" aria-pressed="false"><span class="dow">Thu</span><span class="dnum">17</span><span class="dday">Day 4</span></button>
+            <button type="button" data-day="18" aria-label="Friday, 18 December 2026, day 5" aria-pressed="false"><span class="dow">Fri</span><span class="dnum">18</span><span class="dday">Day 5</span></button>
+            <button type="button" data-day="19" aria-label="Saturday, 19 December 2026, day 6" aria-pressed="false"><span class="dow">Sat</span><span class="dnum">19</span><span class="dday">Day 6</span></button>
           </div>
           <div class="date-update" aria-live="polite" aria-atomic="true">
             <svg class="lucide lucide-calendar-days" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01" /></svg>
-            <p><strong id="selected-date">Monday, 14 December 2026</strong><span>Fixtures and timings to be announced.</span></p>
+            <p><span class="date-update-day" id="selected-day">Day 1 of 6</span><strong id="selected-date">Monday, 14 December 2026</strong><span>Fixtures and timings will be announced soon.</span></p>
           </div>
         </div>
       </div>

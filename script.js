@@ -104,42 +104,53 @@ window.addEventListener('resize', () => {
   }
 });
 
-dateButtons.forEach(button => {
-  button.addEventListener('click', () => {
-    const day = Number(button.dataset.day);
-    const date = new Date(2026, 11, day);
-    dateButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    selectedDate.textContent = new Intl.DateTimeFormat('en', {
-      weekday: 'long',
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric'
-    }).format(date);
-  });
-});
+const selectedDay = document.querySelector('#selected-day');
+const dateFormat = new Intl.DateTimeFormat('en', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
-const countdownValue = document.querySelector('#countdown-value');
+function selectDay(button) {
+  const day = Number(button.dataset.day);
+  dateButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  selectedDate.textContent = dateFormat.format(new Date(2026, 11, day));
+  selectedDay.textContent = `Day ${day - 13} of 6`;
+}
+dateButtons.forEach(button => button.addEventListener('click', () => selectDay(button)));
+
+// Tournament week runs 14–19 Dec 2026 in Indore (IST, UTC+5:30)
+const START = new Date('2026-12-14T00:00:00+05:30').getTime();
+const END = new Date('2026-12-20T00:00:00+05:30').getTime();
 const countdownLabel = document.querySelector('#countdown-label');
-const today = new Date();
-const todayUtc = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
-const firstDayUtc = Date.UTC(2026, 11, 14);
-const daysUntilStart = Math.round((firstDayUtc - todayUtc) / 86400000);
+const countdownTiles = document.querySelector('#countdown-tiles');
+const countdownStatus = document.querySelector('#countdown-status');
+const countdownParts = ['days', 'hours', 'mins', 'secs'].map(id => document.querySelector(`#cd-${id}`));
+const pad = n => String(n).padStart(2, '0');
 
-if (daysUntilStart > 1) {
-  countdownValue.textContent = daysUntilStart;
-  countdownLabel.textContent = 'days until play';
-} else if (daysUntilStart === 1) {
-  countdownValue.textContent = '1';
-  countdownLabel.textContent = 'day until play';
-} else if (daysUntilStart === 0) {
-  countdownValue.textContent = 'Today';
-  countdownLabel.textContent = 'the tournament begins';
-} else if (daysUntilStart >= -5) {
-  countdownValue.textContent = 'On';
-  countdownLabel.textContent = 'tournament week';
-} else {
-  countdownValue.textContent = '03';
-  countdownLabel.textContent = 'season complete';
+function tick() {
+  const now = Date.now();
+  if (now < START) {
+    const left = Math.floor((START - now) / 1000);
+    const parts = [Math.floor(left / 86400), Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60];
+    parts.forEach((value, i) => { countdownParts[i].textContent = pad(value); });
+    return true;
+  }
+  countdownTiles.hidden = true;
+  countdownStatus.hidden = false;
+  if (now < END) {
+    const day = Math.floor((now - START) / 86400000) + 1;
+    countdownLabel.textContent = 'Tournament week';
+    countdownStatus.textContent = `Day ${day} of 6`;
+    const todayButton = dateButtons[day - 1];
+    if (todayButton) {
+      todayButton.classList.add('is-today');
+      selectDay(todayButton);
+    }
+  } else {
+    countdownLabel.textContent = 'Season 03';
+    countdownStatus.textContent = 'Season complete';
+  }
+  return false;
+}
+if (tick()) {
+  const timer = setInterval(() => { if (!tick()) clearInterval(timer); }, 1000);
 }
 
 const standings = document.querySelector('.standings');

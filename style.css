@@ -196,6 +196,37 @@ button { font: inherit; }
   margin: clamp(2.4rem, 5vw, 4.5rem) 0 0 .4rem;
 }
 
+.hero-dates {
+  display: inline-flex;
+  align-items: stretch;
+  margin: clamp(1.6rem, 3vw, 2.4rem) 0 0 .4rem;
+  box-shadow: 6px 6px 0 var(--ink);
+  transform: rotate(-1.5deg);
+}
+.hero-dates-range {
+  display: flex;
+  align-items: center;
+  padding: .45rem 1rem .35rem;
+  background: var(--yellow);
+  color: var(--ink);
+  font: 800 clamp(2rem, 3.6vw, 3.2rem)/1 var(--display);
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+}
+.hero-dates-range i { display: inline-block; width: .45em; height: .09em; margin: 0 .14em; background: var(--red); }
+.hero-dates-meta {
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  padding: .45rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  font: 700 12px var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.hero-dates-meta b { color: var(--yellow); font: 800 1.6em/1 var(--display); letter-spacing: .02em; }
+
 .hero-tagline {
   margin: 0;
   color: rgba(247, 237, 214, .85);
@@ -637,19 +668,27 @@ button { font: inherit; }
   margin: auto;
 }
 .schedule-copy .countdown {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
   margin-top: 2rem;
-  padding-top: 1rem;
+  padding-top: 1.2rem;
   border-top: 1px solid rgba(23, 23, 19, .3);
 }
-.countdown-value {
-  color: var(--red);
-  font: 700 clamp(2.4rem, 4vw, 4rem)/.9 var(--display);
-  letter-spacing: -.04em;
+.countdown-label { margin: 0 0 .8rem; font: 700 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.countdown-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 420px; }
+.countdown-tiles[hidden] { display: none; }
+.countdown-tiles span {
+  display: grid;
+  gap: 6px;
+  padding: .8rem .4rem .7rem;
+  background: var(--ink);
+  color: var(--yellow);
+  text-align: center;
 }
-.countdown-label { font: 700 12px var(--mono); text-transform: uppercase; }
+.countdown-tiles b { font: 700 clamp(2.2rem, 3.6vw, 3.2rem)/.85 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.countdown-tiles i { color: #c5c0b0; font: 700 10px var(--mono); font-style: normal; letter-spacing: .08em; text-transform: uppercase; }
+.countdown-tiles span:first-child { background: var(--red); color: var(--paper); }
+.countdown-tiles span:first-child i { color: var(--paper); }
+.countdown-status { margin: 0; color: var(--red); font: 700 clamp(2.6rem, 4.5vw, 4rem)/.9 var(--display); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .schedule-detail { min-width: 0; }
 
 .schedule-copy .section-title { font-size: clamp(3.6rem, 7vw, 7rem); }
@@ -678,7 +717,7 @@ button { font: inherit; }
 }
 .date-board::before { left: -12px; }
 .date-board::after { right: -12px; }
-.date-board-kicker { color: #c5c0b0; font-size: 11px; }
+.date-board-kicker { color: #d9d2bf; font-size: 12px; font-weight: 700; letter-spacing: .08em; }
 .date-board-range {
   display: block;
   margin: 1rem 0 0;
@@ -686,7 +725,14 @@ button { font: inherit; }
   font: 700 clamp(7rem, 16vw, 15rem)/.75 var(--display);
   letter-spacing: -.055em;
 }
-.date-board-range span { padding: 0 .08em; color: var(--paper); font: italic 600 .42em var(--serif); }
+.range-dash {
+  display: inline-block;
+  width: .32em;
+  height: .07em;
+  margin: 0 .1em 0 .06em;
+  background: var(--red);
+  vertical-align: .3em;
+}
 .date-board-month {
   display: flex;
   align-items: baseline;
@@ -695,53 +741,76 @@ button { font: inherit; }
   font: 600 clamp(1.5rem, 3vw, 2.5rem)/1 var(--sans);
   letter-spacing: -.05em;
 }
-.date-board-month b { color: #c5c0b0; font: 700 14px var(--mono); }
+.date-board-month b { color: var(--yellow); font: 700 clamp(1.4rem, 2.4vw, 2rem)/1 var(--display); letter-spacing: .02em; }
 .date-board-foot {
   display: block;
   margin-top: 2rem;
   padding-top: .8rem;
   border-top: 1px solid #65645b;
-  color: #c5c0b0;
-  font-size: 11px;
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .08em;
 }
-.date-board-foot i { padding: 0 11px; color: var(--red); font: italic 15px var(--serif); text-transform: none; }
-.date-selector {
-  margin-top: 1.5rem;
-  padding: 1rem 1.2rem;
-  border-top: 1px solid rgba(23, 23, 19, .35);
-}
+.date-board-foot i { padding: 0 12px; color: var(--red); font: italic 600 19px var(--serif); letter-spacing: 0; text-transform: none; }
+.date-selector { margin-top: 2rem; }
 .date-selector-label {
-  margin: 0 0 .7rem;
-  font: 11px var(--mono);
-  letter-spacing: .04em;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0 0 .8rem;
+  font: 700 12px var(--mono);
+  letter-spacing: .08em;
   text-transform: uppercase;
 }
-.date-options { display: flex; gap: 6px; }
+.date-selector-label span { color: rgba(23, 23, 19, .65); font-weight: 400; letter-spacing: .02em; text-transform: none; }
+.date-options { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
 .date-options button {
-  width: 36px;
-  height: 36px;
-  border: 1px solid rgba(23, 23, 19, .5);
-  background: transparent;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: .75rem .2rem .7rem;
+  border: 2px solid var(--ink);
+  background: rgba(255, 250, 240, .35);
   color: var(--ink);
   cursor: pointer;
-  font: 700 12px var(--mono);
-  transition: background 150ms ease, color 150ms ease, transform 150ms ease;
+  transition: background 150ms ease, color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
 }
-.date-options button:hover { transform: translateY(-2px); }
-.date-options button[aria-pressed="true"] { background: var(--ink); color: var(--yellow); }
-.date-options button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.date-options .dow { font: 700 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.date-options .dnum { font: 700 clamp(2rem, 3.2vw, 2.8rem)/.85 var(--display); }
+.date-options .dday { font: 600 11px var(--sans); opacity: .75; }
+.date-options button:hover { transform: translateY(-3px); box-shadow: 0 3px 0 var(--ink); }
+.date-options button[aria-pressed="true"] { background: var(--ink); color: var(--yellow); box-shadow: 0 4px 0 var(--red); }
+.date-options button[aria-pressed="true"] .dday { color: var(--paper); opacity: .9; }
+.date-options button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.date-options button.is-today::after {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  padding: 2px 6px;
+  background: var(--red);
+  color: var(--paper);
+  content: "Today";
+  font: 700 9px var(--mono);
+  text-transform: uppercase;
+  transform: translateX(-50%);
+}
 .date-update {
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin-top: 1rem;
-  padding-top: .9rem;
-  border-top: 1px solid rgba(23, 23, 19, .22);
+  align-items: center;
+  gap: 16px;
+  margin-top: 1.2rem;
+  padding: 1.1rem 1.3rem;
+  background: var(--ink);
+  color: var(--paper);
 }
-.date-update svg { width: 18px; height: 18px; flex: 0 0 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.date-update p { display: grid; gap: 3px; margin: 0; }
-.date-update strong { font: 700 13px var(--mono); }
-.date-update span { font-size: 14px; }
+.date-update svg { width: 30px; height: 30px; flex: 0 0 30px; fill: none; stroke: var(--yellow); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.date-update p { display: grid; gap: 4px; margin: 0; }
+.date-update-day { color: var(--yellow); font: 700 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.date-update strong { font: 700 clamp(1.4rem, 2.2vw, 1.8rem)/1 var(--display); letter-spacing: .01em; text-transform: uppercase; }
+.date-update span:last-child { color: #d9d2bf; font-size: 14px; }
 
 .scoring-section {
   position: relative;
@@ -1035,9 +1104,15 @@ button { font: inherit; }
   .date-board-month { font-size: 1.5rem; }
   .date-board-foot { margin-top: 1.5rem; }
   .schedule-copy .countdown { margin-top: 1.3rem; }
-  .date-selector { padding-right: 0; padding-left: 0; }
-  .date-options { justify-content: space-between; gap: 4px; }
-  .date-options button { width: clamp(34px, 12vw, 42px); height: 38px; }
+  .date-options { gap: 4px; }
+  .date-options button { padding: .6rem 0 .55rem; }
+  .date-options .dow { font-size: 10px; letter-spacing: .02em; }
+  .date-options .dday { display: none; }
+  .date-selector-label span { display: none; }
+  .countdown-tiles { gap: 5px; }
+  .date-update { padding: 1rem; }
+  .hero-dates { margin-left: .2rem; }
+  .hero-dates-meta { font-size: 10px; }
   .scoring-inner { gap: 1rem; }
   .scoring-inner { flex-wrap: wrap; }
   .scoring-inner > div:not(.standings) { flex: 1; }

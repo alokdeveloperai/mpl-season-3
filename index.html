@@ -61,13 +61,18 @@
           <circle cx="25" cy="25" r="8" fill="#171713" /><circle cx="111" cy="25" r="8" fill="#171713" />
           <circle cx="25" cy="111" r="8" fill="#171713" /><circle cx="111" cy="111" r="8" fill="#171713" />
           <circle cx="68" cy="68" r="27" fill="none" stroke="#d93f2c" stroke-width="4" />
-          <circle cx="68" cy="68" r="9" fill="#171713" />
+          <circle class="cm-coin" cx="68" cy="68" r="9" fill="#171713" />
+          <circle class="cm-striker" cx="80" cy="108" r="8" fill="#f2c64f" stroke="#171713" stroke-width="3" />
         </g>
         <g transform="translate(389 89) rotate(28 54 68)">
+          <g class="tt-paddle">
           <ellipse cx="49" cy="45" rx="39" ry="51" fill="#f2c64f" stroke="#171713" stroke-width="7" />
           <path d="M49 94v76" stroke="#171713" stroke-width="17" stroke-linecap="round" />
+          </g>
+          <g class="tt-ball">
           <circle cx="112" cy="37" r="12" fill="#f8e9ca" stroke="#171713" stroke-width="5" />
           <path d="M104 27l16 16M105 44l15-15" stroke="#d93f2c" stroke-width="2" />
+          </g>
         </g>
         <!-- Cricket: stumps, bat and ball -->
         <g transform="translate(78 352)">
@@ -78,19 +83,22 @@
             <rect x="30" y="20" width="33" height="10" rx="5" />
             <rect x="66" y="20" width="33" height="10" rx="5" />
           </g>
-          <g transform="rotate(-34 64 92)">
+          <g class="cr-bat"><g transform="rotate(-34 64 92)">
             <rect x="58" y="-4" width="12" height="50" rx="5" fill="#171713" />
             <path d="M58 6h12M58 16h12M58 26h12" stroke="#f2c64f" stroke-width="2" />
             <path d="M48 46h32v96c0 9-7 14-16 14s-16-5-16-14Z" fill="#f2c64f" stroke="#171713" stroke-width="7" stroke-linejoin="round" />
             <path d="M64 62v78" stroke="#d93f2c" stroke-width="4" stroke-linecap="round" />
-          </g>
-          <g transform="translate(134 132)">
+          </g></g>
+          <g class="cr-impact" stroke="#f2c64f" stroke-width="4" stroke-linecap="round"><path d="M150 104l9-12M162 122l14-4M160 142l13 6" /></g>
+          <g class="cr-ball"><g transform="translate(134 132)">
             <circle r="21" fill="#d93f2c" stroke="#171713" stroke-width="6" />
             <path d="M-14-11c8 5 17 14 26 25M-9-16c8 6 17 14 26 25" fill="none" stroke="#f8e9ca" stroke-width="2.5" />
-          </g>
+          </g></g>
         </g>
         <!-- Chess: king -->
         <g transform="translate(392 346)">
+          <g class="ch-burst" stroke="#d93f2c" stroke-width="5" stroke-linecap="round"><path d="M56-6v-16M28 4 17-7M84 4l11-11" /></g>
+          <g class="ch-king">
           <g fill="#f8e9ca" stroke="#171713" stroke-width="7" stroke-linejoin="round">
             <path d="M50 4h12v11h11v11H62v12H50V26H39V15h11Z" />
             <path d="M28 40c0-4 3-6 7-6h42c4 0 7 2 7 6l-7 30H35Z" />
@@ -101,6 +109,7 @@
           </g>
           <path d="M37 52h38" stroke="#d93f2c" stroke-width="6" stroke-linecap="round" />
           <path d="M24 158h64" stroke="#d93f2c" stroke-width="4" stroke-linecap="round" />
+          </g>
         </g>
         <circle cx="300" cy="300" r="83" fill="#171713" stroke="#f8e9ca" stroke-width="3" />
         <text x="300" y="293" text-anchor="middle" fill="#f8e9ca" font-family="Barlow Condensed, sans-serif" font-size="54" font-weight="800" letter-spacing="-2">MPL</text>
@@ -173,19 +182,19 @@
     <div class="roster-tools">
       <div class="sport-tabs" role="tablist" aria-label="Choose a sport">
       <button class="sport-tab active" id="tab-carrom" data-sport="carrom" role="tab" aria-selected="true" aria-controls="panel-carrom">
-        <span class="sport-thumb"><svg class="sport-icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="3" /><circle cx="14.5" cy="14.5" r="3" /><circle cx="49.5" cy="14.5" r="3" /><circle cx="14.5" cy="49.5" r="3" /><circle cx="49.5" cy="49.5" r="3" /><circle cx="32" cy="32" r="10" /><circle class="fill" cx="32" cy="32" r="3" /><path d="M22 18h20M22 46h20M18 22v20M46 22v20" /></svg><span class="sport-number">01</span></span>
+        <span class="sport-thumb"><svg class="sport-icon icon-carrom" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="3" /><circle cx="14.5" cy="14.5" r="3" /><circle cx="49.5" cy="14.5" r="3" /><circle cx="14.5" cy="49.5" r="3" /><circle cx="49.5" cy="49.5" r="3" /><g class="i-spin"><circle cx="32" cy="32" r="10" /><circle class="fill" cx="32" cy="32" r="3" /></g><path d="M22 18h20M22 46h20M18 22v20M46 22v20" /></svg><span class="sport-number">01</span></span>
         <span class="sport-tab-label">Carrom <span class="tab-detail">Doubles</span></span>
       </button>
       <button class="sport-tab" id="tab-tt" data-sport="tt" role="tab" aria-selected="false" aria-controls="panel-tt" tabindex="-1">
-        <span class="sport-thumb"><svg class="sport-icon" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-20 30 34)"><circle class="soft" cx="30" cy="24" r="18" /><path d="M24 41.5h12" /><rect class="fill" x="25.5" y="42" width="9" height="18" rx="3.5" /></g><circle class="fill" cx="55" cy="11" r="4.5" /></svg><span class="sport-number">02</span></span>
+        <span class="sport-thumb"><svg class="sport-icon icon-tt" viewBox="0 0 64 64" aria-hidden="true"><g class="i-paddle"><g transform="rotate(-20 30 34)"><circle class="soft" cx="30" cy="24" r="18" /><path d="M24 41.5h12" /><rect class="fill" x="25.5" y="42" width="9" height="18" rx="3.5" /></g></g><circle class="fill i-ttball" cx="55" cy="11" r="4.5" /></svg><span class="sport-number">02</span></span>
         <span class="sport-tab-label">Table tennis <span class="tab-detail">Doubles</span></span>
       </button>
       <button class="sport-tab" id="tab-chess" data-sport="chess" role="tab" aria-selected="false" aria-controls="panel-chess" tabindex="-1">
-        <span class="sport-thumb"><svg class="sport-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4v12M26.5 9.5h11" /><path d="M21 20h22l-5 15H26Z" /><path d="M24 35h16" /><path d="M27 35l-3 15h16l-3-15" /><rect x="17" y="50" width="30" height="7" rx="2" /></svg><span class="sport-number">03</span></span>
+        <span class="sport-thumb"><svg class="sport-icon icon-chess" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4v12M26.5 9.5h11" /><path d="M21 20h22l-5 15H26Z" /><path d="M24 35h16" /><path d="M27 35l-3 15h16l-3-15" /><rect x="17" y="50" width="30" height="7" rx="2" /></svg><span class="sport-number">03</span></span>
         <span class="sport-tab-label">Chess <span class="tab-detail">Individual</span></span>
       </button>
       <button class="sport-tab" id="tab-cricket" data-sport="cricket" role="tab" aria-selected="false" aria-controls="panel-cricket" tabindex="-1">
-        <span class="sport-thumb"><svg class="sport-icon" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-30 26 34)"><path d="M23 4h6v18h-6Z" /><path d="M20 22h12v32c0 3-3 5-6 5s-6-2-6-5Z" /></g><path d="M44 26v30M50 26v30M56 26v30M42 23h16" /><circle class="fill" cx="16" cy="54" r="5" /></svg><span class="sport-number">04</span></span>
+        <span class="sport-thumb"><svg class="sport-icon icon-cricket" viewBox="0 0 64 64" aria-hidden="true"><g class="i-bat"><g transform="rotate(-30 26 34)"><path d="M23 4h6v18h-6Z" /><path d="M20 22h12v32c0 3-3 5-6 5s-6-2-6-5Z" /></g></g><path d="M44 26v30M50 26v30M56 26v30M42 23h16" /><circle class="fill i-ball" cx="16" cy="54" r="5" /></svg><span class="sport-number">04</span></span>
         <span class="sport-tab-label">Cricket <span class="tab-detail">T10</span></span>
       </button>
       </div>
@@ -476,7 +485,7 @@
       <!-- Carrom -->
       <article class="rule-card rule-carrom">
         <header class="rule-head">
-          <svg class="sport-icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="3" /><circle cx="14.5" cy="14.5" r="3" /><circle cx="49.5" cy="14.5" r="3" /><circle cx="14.5" cy="49.5" r="3" /><circle cx="49.5" cy="49.5" r="3" /><circle cx="32" cy="32" r="10" /><circle class="fill" cx="32" cy="32" r="3" /><path d="M22 18h20M22 46h20M18 22v20M46 22v20" /></svg>
+          <svg class="sport-icon icon-carrom" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="3" /><circle cx="14.5" cy="14.5" r="3" /><circle cx="49.5" cy="14.5" r="3" /><circle cx="14.5" cy="49.5" r="3" /><circle cx="49.5" cy="49.5" r="3" /><g class="i-spin"><circle cx="32" cy="32" r="10" /><circle class="fill" cx="32" cy="32" r="3" /></g><path d="M22 18h20M22 46h20M18 22v20M46 22v20" /></svg>
           <div>
             <p class="rule-kicker">Doubles · 12 pairs</p>
             <h3>Carrom</h3>
@@ -540,7 +549,7 @@
       <!-- Table tennis -->
       <article class="rule-card rule-tt">
         <header class="rule-head">
-          <svg class="sport-icon" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-20 30 34)"><circle class="soft" cx="30" cy="24" r="18" /><path d="M24 41.5h12" /><rect class="fill" x="25.5" y="42" width="9" height="18" rx="3.5" /></g><circle class="fill" cx="55" cy="11" r="4.5" /></svg>
+          <svg class="sport-icon icon-tt" viewBox="0 0 64 64" aria-hidden="true"><g class="i-paddle"><g transform="rotate(-20 30 34)"><circle class="soft" cx="30" cy="24" r="18" /><path d="M24 41.5h12" /><rect class="fill" x="25.5" y="42" width="9" height="18" rx="3.5" /></g></g><circle class="fill i-ttball" cx="55" cy="11" r="4.5" /></svg>
           <div>
             <p class="rule-kicker">Doubles · 8 pairs</p>
             <h3>Table tennis</h3>
@@ -595,7 +604,7 @@
       <!-- Chess -->
       <article class="rule-card rule-chess">
         <header class="rule-head">
-          <svg class="sport-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4v12M26.5 9.5h11" /><path d="M21 20h22l-5 15H26Z" /><path d="M24 35h16" /><path d="M27 35l-3 15h16l-3-15" /><rect x="17" y="50" width="30" height="7" rx="2" /></svg>
+          <svg class="sport-icon icon-chess" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4v12M26.5 9.5h11" /><path d="M21 20h22l-5 15H26Z" /><path d="M24 35h16" /><path d="M27 35l-3 15h16l-3-15" /><rect x="17" y="50" width="30" height="7" rx="2" /></svg>
           <div>
             <p class="rule-kicker">Individual · 16 players</p>
             <h3>Chess</h3>
@@ -673,7 +682,7 @@
       <!-- Cricket -->
       <article class="rule-card rule-cricket">
         <header class="rule-head">
-          <svg class="sport-icon" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-30 26 34)"><path d="M23 4h6v18h-6Z" /><path d="M20 22h12v32c0 3-3 5-6 5s-6-2-6-5Z" /></g><path d="M44 26v30M50 26v30M56 26v30M42 23h16" /><circle class="fill" cx="16" cy="54" r="5" /></svg>
+          <svg class="sport-icon icon-cricket" viewBox="0 0 64 64" aria-hidden="true"><g class="i-bat"><g transform="rotate(-30 26 34)"><path d="M23 4h6v18h-6Z" /><path d="M20 22h12v32c0 3-3 5-6 5s-6-2-6-5Z" /></g></g><path d="M44 26v30M50 26v30M56 26v30M42 23h16" /><circle class="fill i-ball" cx="16" cy="54" r="5" /></svg>
           <div>
             <p class="rule-kicker">T10 · 10 players a side</p>
             <h3>Cricket</h3>
@@ -721,22 +730,22 @@
       </div>
       <ul class="coord-cards" aria-label="Game coordinators">
         <li class="coord-card">
-          <svg class="sport-icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="3" /><circle cx="14.5" cy="14.5" r="3" /><circle cx="49.5" cy="14.5" r="3" /><circle cx="14.5" cy="49.5" r="3" /><circle cx="49.5" cy="49.5" r="3" /><circle cx="32" cy="32" r="10" /><circle class="fill" cx="32" cy="32" r="3" /><path d="M22 18h20M22 46h20M18 22v20M46 22v20" /></svg>
+          <svg class="sport-icon icon-carrom" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="3" /><circle cx="14.5" cy="14.5" r="3" /><circle cx="49.5" cy="14.5" r="3" /><circle cx="14.5" cy="49.5" r="3" /><circle cx="49.5" cy="49.5" r="3" /><g class="i-spin"><circle cx="32" cy="32" r="10" /><circle class="fill" cx="32" cy="32" r="3" /></g><path d="M22 18h20M22 46h20M18 22v20M46 22v20" /></svg>
           <span class="coord-sport">Carrom</span>
           <span class="coord-names">Himanshu <i>&amp;</i> Harshita</span>
         </li>
         <li class="coord-card">
-          <svg class="sport-icon" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-20 30 34)"><circle class="soft" cx="30" cy="24" r="18" /><path d="M24 41.5h12" /><rect class="fill" x="25.5" y="42" width="9" height="18" rx="3.5" /></g><circle class="fill" cx="55" cy="11" r="4.5" /></svg>
+          <svg class="sport-icon icon-tt" viewBox="0 0 64 64" aria-hidden="true"><g class="i-paddle"><g transform="rotate(-20 30 34)"><circle class="soft" cx="30" cy="24" r="18" /><path d="M24 41.5h12" /><rect class="fill" x="25.5" y="42" width="9" height="18" rx="3.5" /></g></g><circle class="fill i-ttball" cx="55" cy="11" r="4.5" /></svg>
           <span class="coord-sport">Table tennis</span>
           <span class="coord-names">Raj <i>&amp;</i> Suraj Choudhary</span>
         </li>
         <li class="coord-card">
-          <svg class="sport-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4v12M26.5 9.5h11" /><path d="M21 20h22l-5 15H26Z" /><path d="M24 35h16" /><path d="M27 35l-3 15h16l-3-15" /><rect x="17" y="50" width="30" height="7" rx="2" /></svg>
+          <svg class="sport-icon icon-chess" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4v12M26.5 9.5h11" /><path d="M21 20h22l-5 15H26Z" /><path d="M24 35h16" /><path d="M27 35l-3 15h16l-3-15" /><rect x="17" y="50" width="30" height="7" rx="2" /></svg>
           <span class="coord-sport">Chess</span>
           <span class="coord-names">Ashish <i>&amp;</i> Alok</span>
         </li>
         <li class="coord-card">
-          <svg class="sport-icon" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-30 26 34)"><path d="M23 4h6v18h-6Z" /><path d="M20 22h12v32c0 3-3 5-6 5s-6-2-6-5Z" /></g><path d="M44 26v30M50 26v30M56 26v30M42 23h16" /><circle class="fill" cx="16" cy="54" r="5" /></svg>
+          <svg class="sport-icon icon-cricket" viewBox="0 0 64 64" aria-hidden="true"><g class="i-bat"><g transform="rotate(-30 26 34)"><path d="M23 4h6v18h-6Z" /><path d="M20 22h12v32c0 3-3 5-6 5s-6-2-6-5Z" /></g></g><path d="M44 26v30M50 26v30M56 26v30M42 23h16" /><circle class="fill i-ball" cx="16" cy="54" r="5" /></svg>
           <span class="coord-sport">Cricket</span>
           <span class="coord-names">Vanshika <i>&amp;</i> Aman Tomar</span>
         </li>
@@ -773,25 +782,25 @@
     </div>
     <div class="champs-grid">
       <article class="champ-card">
-        <p class="champ-sport"><svg class="sport-icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="3" /><circle cx="14.5" cy="14.5" r="3" /><circle cx="49.5" cy="14.5" r="3" /><circle cx="14.5" cy="49.5" r="3" /><circle cx="49.5" cy="49.5" r="3" /><circle cx="32" cy="32" r="10" /><circle class="fill" cx="32" cy="32" r="3" /><path d="M22 18h20M22 46h20M18 22v20M46 22v20" /></svg><span>Carrom</span></p>
+        <p class="champ-sport"><svg class="sport-icon icon-carrom" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="3" /><circle cx="14.5" cy="14.5" r="3" /><circle cx="49.5" cy="14.5" r="3" /><circle cx="14.5" cy="49.5" r="3" /><circle cx="49.5" cy="49.5" r="3" /><g class="i-spin"><circle cx="32" cy="32" r="10" /><circle class="fill" cx="32" cy="32" r="3" /></g><path d="M22 18h20M22 46h20M18 22v20M46 22v20" /></svg><span>Carrom</span></p>
         <svg class="champ-trophy" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 6h24v16a12 12 0 0 1-24 0Z" /><path d="M20 10h-7v5a9 9 0 0 0 9 9M44 10h7v5a9 9 0 0 1-9 9" /><path d="M32 34v9M26 43h12v7H26ZM20 56h24" /><path class="fill" d="m32 11 2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.4 5-.6Z" /></svg>
         <h3 class="champ-names">Vishal T <i>&amp;</i> Rekha</h3>
         <p class="champ-meta">Season 02 · Doubles champions</p>
       </article>
       <article class="champ-card">
-        <p class="champ-sport"><svg class="sport-icon" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-20 30 34)"><circle class="soft" cx="30" cy="24" r="18" /><path d="M24 41.5h12" /><rect class="fill" x="25.5" y="42" width="9" height="18" rx="3.5" /></g><circle class="fill" cx="55" cy="11" r="4.5" /></svg><span>Table tennis</span></p>
+        <p class="champ-sport"><svg class="sport-icon icon-tt" viewBox="0 0 64 64" aria-hidden="true"><g class="i-paddle"><g transform="rotate(-20 30 34)"><circle class="soft" cx="30" cy="24" r="18" /><path d="M24 41.5h12" /><rect class="fill" x="25.5" y="42" width="9" height="18" rx="3.5" /></g></g><circle class="fill i-ttball" cx="55" cy="11" r="4.5" /></svg><span>Table tennis</span></p>
         <svg class="champ-trophy" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 6h24v16a12 12 0 0 1-24 0Z" /><path d="M20 10h-7v5a9 9 0 0 0 9 9M44 10h7v5a9 9 0 0 1-9 9" /><path d="M32 34v9M26 43h12v7H26ZM20 56h24" /><path class="fill" d="m32 11 2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.4 5-.6Z" /></svg>
         <h3 class="champ-names">Sanyam <i>&amp;</i> Vijay</h3>
         <p class="champ-meta">Season 02 · Doubles champions</p>
       </article>
       <article class="champ-card">
-        <p class="champ-sport"><svg class="sport-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4v12M26.5 9.5h11" /><path d="M21 20h22l-5 15H26Z" /><path d="M24 35h16" /><path d="M27 35l-3 15h16l-3-15" /><rect x="17" y="50" width="30" height="7" rx="2" /></svg><span>Chess</span></p>
+        <p class="champ-sport"><svg class="sport-icon icon-chess" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4v12M26.5 9.5h11" /><path d="M21 20h22l-5 15H26Z" /><path d="M24 35h16" /><path d="M27 35l-3 15h16l-3-15" /><rect x="17" y="50" width="30" height="7" rx="2" /></svg><span>Chess</span></p>
         <svg class="champ-trophy" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 6h24v16a12 12 0 0 1-24 0Z" /><path d="M20 10h-7v5a9 9 0 0 0 9 9M44 10h7v5a9 9 0 0 1-9 9" /><path d="M32 34v9M26 43h12v7H26ZM20 56h24" /><path class="fill" d="m32 11 2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.4 5-.6Z" /></svg>
         <h3 class="champ-names">Ashish</h3>
         <p class="champ-meta">Season 02 · Champion</p>
       </article>
       <article class="champ-card">
-        <p class="champ-sport"><svg class="sport-icon" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-30 26 34)"><path d="M23 4h6v18h-6Z" /><path d="M20 22h12v32c0 3-3 5-6 5s-6-2-6-5Z" /></g><path d="M44 26v30M50 26v30M56 26v30M42 23h16" /><circle class="fill" cx="16" cy="54" r="5" /></svg><span>Cricket</span></p>
+        <p class="champ-sport"><svg class="sport-icon icon-cricket" viewBox="0 0 64 64" aria-hidden="true"><g class="i-bat"><g transform="rotate(-30 26 34)"><path d="M23 4h6v18h-6Z" /><path d="M20 22h12v32c0 3-3 5-6 5s-6-2-6-5Z" /></g></g><path d="M44 26v30M50 26v30M56 26v30M42 23h16" /><circle class="fill i-ball" cx="16" cy="54" r="5" /></svg><span>Cricket</span></p>
         <svg class="champ-trophy" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 6h24v16a12 12 0 0 1-24 0Z" /><path d="M20 10h-7v5a9 9 0 0 0 9 9M44 10h7v5a9 9 0 0 1-9 9" /><path d="M32 34v9M26 43h12v7H26ZM20 56h24" /><path class="fill" d="m32 11 2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.4 5-.6Z" /></svg>
         <h3 class="champ-names">Team Vijay</h3>
         <p class="champ-meta">Season 02 · Champions</p>

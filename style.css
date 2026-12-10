@@ -54,10 +54,11 @@ button { font: inherit; }
 }
 
 .wordmark-mark {
-  display: grid;
+  display: flex;
   width: 43px;
   height: 43px;
-  place-items: center;
+  align-items: center;
+  justify-content: center;
   background: var(--yellow);
   color: var(--ink);
   font: 800 17px/1 var(--display);

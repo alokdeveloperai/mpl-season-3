@@ -354,14 +354,50 @@ if (tick()) {
     }).join('');
   }
 
+  // Cricket: one card per team, players ranked on runs, then wickets
+  function renderTeams(sport) {
+    const entries = entriesFor(sport);
+    poolBoard.innerHTML = Object.keys(HOUSE_NAMES).map((house, t) => {
+      const rows = entries.filter(entry => entry.house === house).sort((a, b) =>
+        num(b.stats.runs) - num(a.stats.runs) ||
+        num(b.stats.wickets) - num(a.stats.wickets) ||
+        a.names[0].localeCompare(b.names[0]));
+      const ranks = rank(rows, row => `${num(row.stats.runs)}|${num(row.stats.wickets)}`);
+      const totals = rows.reduce((sum, row) => ({ runs: sum.runs + num(row.stats.runs), wickets: sum.wickets + num(row.stats.wickets) }), { runs: 0, wickets: 0 });
+      const crest = document.querySelector(`.hb-row[data-house="${house}"] .standing-swatch`);
+      return `<section class="pool-card squad-card squad-${house}" style="--house: var(--hc-${house}); --i: ${t}" aria-labelledby="team-${sport}-${house}">
+        <header class="pool-head squad-head">
+          <h3 id="team-${sport}-${house}">${crest ? crest.outerHTML : ''}${HOUSE_NAMES[house]}</h3>
+          <span>${rows.length} players</span>
+        </header>
+        <table class="player-board pool-table">
+          <caption class="visually-hidden">${HOUSE_NAMES[house]} cricket players: runs and wickets</caption>
+          <thead><tr><th scope="col" class="pb-rank">#</th><th scope="col" class="pb-name">Player</th><th scope="col" class="pb-stat" title="Runs">Runs</th><th scope="col" class="pb-stat" title="Wickets">Wkts</th></tr></thead>
+          <tbody>${rows.map((row, i) => {
+            const active = num(row.stats.runs) > 0 || num(row.stats.wickets) > 0;
+            return `<tr class="pb-row${active && ranks[i] === 1 ? ' is-leader' : ''}" style="--i: ${i}">
+              <td class="pb-rank">${active ? ranks[i] : '—'}</td>
+              <th scope="row" class="pb-name"><span class="pb-names">${namesHTML(row.names)}</span></th>
+              <td class="pb-stat is-sorted">${num(row.stats.runs)}</td>
+              <td class="pb-stat">${num(row.stats.wickets)}</td>
+            </tr>`;
+          }).join('')}</tbody>
+          <tfoot><tr class="squad-total"><td></td><th scope="row">Team total</th><td class="pb-stat">${totals.runs}</td><td class="pb-stat">${totals.wickets}</td></tr></tfoot>
+        </table>
+      </section>`;
+    }).join('');
+  }
+
   function renderPlayers() {
     const pools = ((results.pools || {})[state.sport]);
     const usePools = Boolean(pools && Object.keys(pools).length);
-    playerTable.hidden = usePools;
-    poolBoard.hidden = !usePools;
-    if (usePools) {
+    const useTeams = state.sport === 'cricket';
+    playerTable.hidden = usePools || useTeams;
+    poolBoard.hidden = !(usePools || useTeams);
+    if (usePools || useTeams) {
       moreButton.hidden = true;
-      renderPools(state.sport, pools);
+      if (useTeams) renderTeams(state.sport);
+      else renderPools(state.sport, pools);
       return;
     }
     const columns = state.sport === 'cricket' ? COLUMNS.cricket : COLUMNS.match;

@@ -1704,6 +1704,26 @@ td.pb-stat.is-sorted { color: var(--ink); font-size: 18px; }
 @media (prefers-reduced-motion: no-preference) {
   .pool-card { animation: row-in 360ms ease both; animation-delay: calc(var(--i) * 60ms); }
 }
+/* cricket team cards */
+.squad-head { background: var(--house); }
+.squad-card { border-color: var(--ink); }
+.squad-head h3 { display: flex; align-items: center; gap: .6rem; color: var(--paper); }
+.squad-head .standing-swatch { width: 30px; height: 30px; flex-basis: 30px; background: rgba(23, 23, 19, .25); color: var(--paper); }
+.squad-head .mini-crest { width: 20px; height: 20px; }
+.squad-head span { color: rgba(247, 237, 214, .85); }
+.squad-ironman .squad-head h3,
+.squad-ironman .squad-head span,
+.squad-ironman .squad-head .standing-swatch { color: var(--ink); }
+.squad-ironman .squad-head .standing-swatch { background: rgba(23, 23, 19, .12); }
+.squad-card .pb-row > * { height: 48px; }
+.squad-card .pb-row { box-shadow: none; }
+.squad-card .pb-row > :first-child { padding-left: .8rem; }
+.squad-card .pb-names { font-size: 15px; }
+.squad-card .pool-table .pb-stat { width: 64px; }
+.squad-total { border-top: 2px solid var(--ink); }
+.squad-total > * { height: 50px; }
+.squad-total th { font: 700 11px var(--mono); letter-spacing: .08em; text-align: left; text-transform: uppercase; }
+.squad-total .pb-stat { color: var(--ink); font: 800 1.4rem/1 var(--display); text-align: right; }
 @media (max-width: 1000px) { .pool-board { grid-template-columns: 1fr; } }
 @media (max-width: 640px) {
   .pool-table .pb-stat { width: 34px; }
